@@ -1,0 +1,41 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+
+  // Renovate is the single dependency bot for this repository.
+  // Vulnerable packages are flagged via OSV, which config:recommended enables.
+  extends: ["config:recommended"],
+
+  // Self-hosted via .github/workflows/renovate.yml with a personal token.
+  // Commits carry this identity instead of the Renovate bot's.
+  gitAuthor: "Markis Taylor <m@rkis.net>",
+  platformCommit: "disabled",
+
+  // No automerge: this repository has no ruleset with required status checks,
+  // so GitHub auto-merge would merge without CI gating. Add a "main" ruleset
+  // with required checks before turning automerge on.
+
+  packageRules: [
+    {
+      description: "Group Go module minor/patch updates to keep PR noise down",
+      matchManagers: ["gomod"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "go minor/patch",
+    },
+    {
+      description: "Group npm minor/patch updates to keep PR noise down",
+      matchManagers: ["npm"],
+      matchUpdateTypes: ["minor", "patch"],
+      groupName: "npm minor/patch",
+    },
+    {
+      description: "Group GitHub Actions updates to keep PR noise down",
+      matchManagers: ["github-actions"],
+      groupName: "github actions",
+    },
+    {
+      description: "Group base image updates to keep PR noise down",
+      matchManagers: ["dockerfile"],
+      groupName: "base images",
+    },
+  ],
+}
