@@ -70,7 +70,7 @@
     "rollup": "2.3.3",
     "rollup-plugin-typescript": "1.0.1",
     "ts-jest": "25.3.1",
-    "tslib": "1.11.1",
+    "tslib": "2.9.1",
     "tslint": "6.1.1",
     "typescript": "3.8.3"
   },
