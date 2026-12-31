@@ -1,0 +1,6 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  // Runs from markis/renovate; shared rules live in markis/renovate-config.
+  // No automerge preset: there is no ruleset with required checks to gate it.
+  extends: ["github>markis/renovate-config"],
+}
