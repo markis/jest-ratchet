@@ -1,0 +1,34 @@
+/// hk config: the pre-commit hook, `hk check` and CI (markis/.github
+/// hk-check.yml) all run these steps, with tool versions pinned in
+/// .config/mise.toml. JS tools come from node_modules/.bin (see mise.toml), so
+/// run `npm ci` / `pnpm install` first. See https://hk.jdx.dev.
+amends "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.11.1/hk@2.11.1#/Builtins.pkl"
+
+local linters = new Mapping {
+  ["tslint"] = new Step {
+    glob = List("src/**/*.ts")
+    check = "tslint {{files}}"
+    fix = "tslint --fix {{files}}"
+  }
+  ["tsc"] = Builtins.tsc
+}
+
+steps {
+  ...linters
+
+  // Coverage settings (100% threshold, lcov for Coveralls) are in package.json.
+  ["jest"] {
+    glob = List("src/**", "__mocks__/**", "types/**", "package.json", "package-lock.json", "tsconfig.json")
+    check = "jest --no-cache"
+  }
+}
+
+// Checks only: the hook reports problems and changes nothing. Tests are left
+// to `hk check` and CI to keep commits fast.
+hooks {
+  ["pre-commit"] {
+    fix = false
+    steps = linters
+  }
+}
