@@ -16,20 +16,3 @@ jobs:
     uses: markis/.github/.github/workflows/hk-check.yml@91bb493c3a5dc4b4cbcdf9799ee0e1bb54d18a3e # v1.2.0
     with:
       setup: npm ci
-      artifact-name: coverage
-      artifact-path: coverage/lcov.info
-
-  coveralls:
-    needs: check
-    runs-on: ubuntu-latest
-    steps:
-      # coveralls resolves lcov paths against the sources
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: coverage
-          path: coverage
-      - uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # v2.3.8
-        with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          file: coverage/lcov.info
