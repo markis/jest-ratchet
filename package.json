@@ -45,8 +45,12 @@
       "/test-setup/"
     ],
     "transform": {
-      "^.+\\.tsx?$": "ts-jest"
+      "^.+\\.tsx?$": "ts-jest",
+      "^.+\\.js$": "<rootDir>/jest.transform.cjs"
     },
+    "transformIgnorePatterns": [
+      "/node_modules/(?!yargs-parser/)"
+    ],
     "testRegex": "test\\.ts$",
     "moduleFileExtensions": [
       "js",

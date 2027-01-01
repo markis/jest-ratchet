@@ -19,7 +19,7 @@ steps {
 
   // Unit tests; the 100% coverage threshold is in package.json.
   ["jest"] {
-    glob = List("src/**", "__mocks__/**", "types/**", "package.json", "package-lock.json", "tsconfig.json")
+    glob = List("src/**", "__mocks__/**", "types/**", "package.json", "package-lock.json", "tsconfig.json", "jest.transform.cjs")
     check = "jest --no-cache"
   }
 
