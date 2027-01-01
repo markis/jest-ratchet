@@ -1,10 +1,9 @@
 import { isAbsolute, resolve } from 'path';
-import * as _parser from 'yargs-parser';
+import parser from 'yargs-parser';
 
 import { Config } from './interfaces';
 
 type Argv = typeof process.argv;
-const parser = _parser as typeof _parser.default;
 
 export const findJestConfigPath = (cwd: string, argv: Argv) => {
   let configLocation = 'package.json';

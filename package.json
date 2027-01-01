@@ -48,7 +48,6 @@
       "^.+\\.tsx?$": "ts-jest"
     },
     "testRegex": "test\\.ts$",
-    "testURL": "http://localhost/",
     "moduleFileExtensions": [
       "js",
       "ts",
@@ -63,16 +62,16 @@
     "test": "tslint src/*.ts && tsc --noemit && jest --no-cache"
   },
   "devDependencies": {
-    "@types/jest": "25.2.1",
-    "@types/node": "13.11.0",
+    "@types/jest": "30.0.0",
+    "@types/node": "24.19.5",
     "@types/yargs": "12.0.1",
-    "jest": "25.2.7",
+    "jest": "30.5.2",
     "rollup": "2.80.0",
     "rollup-plugin-typescript": "1.0.1",
-    "ts-jest": "25.3.1",
-    "tslib": "1.11.1",
+    "ts-jest": "29.4.16",
+    "tslib": "2.9.1",
     "tslint": "6.1.1",
-    "typescript": "3.8.3"
+    "typescript": "5.9.3"
   },
   "dependencies": {
     "json-in-place": "1.0.1",

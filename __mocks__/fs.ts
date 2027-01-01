@@ -1,4 +1,4 @@
-const realFs = require.requireActual('fs');
+const realFs = jest.requireActual('fs');
 
 let regexes: RegExp[] = [];
 let contents: string[] = [];
