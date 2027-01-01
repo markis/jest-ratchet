@@ -6,7 +6,7 @@ name: compat
 # type checks and the current-Jest run are in check.yml.
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request:
 
 permissions:
