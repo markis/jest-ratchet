@@ -1,8 +1,7 @@
 # Jest-Ratchet
 
 [![Maintainability](https://api.codeclimate.com/v1/badges/dcf0bf468746ec3dc221/maintainability)](https://codeclimate.com/github/markis/jest-ratchet/maintainability)
-[![Build Status](https://travis-ci.org/markis/jest-ratchet.svg?branch=master)](https://travis-ci.org/markis/jest-ratchet)
-[![Coverage Status](https://coveralls.io/repos/github/markis/jest-ratchet/badge.svg?branch=master)](https://coveralls.io/github/markis/jest-ratchet?branch=master)
+[![check](https://github.com/markis/jest-ratchet/actions/workflows/check.yml/badge.svg)](https://github.com/markis/jest-ratchet/actions/workflows/check.yml)
 [![Known Vulnerabilities](https://snyk.io/test/github/markis/jest-ratchet/badge.svg?targetFile=package.json)](https://snyk.io/test/github/markis/jest-ratchet?targetFile=package.json)
 
 
@@ -59,3 +58,9 @@ Here's how to pass configuration to Jest-Ratchet, per the [Jest documentation](h
   ]
 }
 ```
+
+### Development
+
+`mise install` sets up the Node and hk versions pinned in `.config/mise.toml`. Then run
+`npm ci` and `hk check --all`, which runs tslint, tsc and jest (with the 100% coverage
+threshold): the same checks CI runs. `hk install` adds a pre-commit hook for the linters.
