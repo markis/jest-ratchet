@@ -24,6 +24,6 @@
     "verbose": true
   },
   "devDependencies": {
-    "jest": "^22.0.6"
+    "jest": "^30.0.0"
   }
 }

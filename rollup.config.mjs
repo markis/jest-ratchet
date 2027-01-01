@@ -1,4 +1,7 @@
-import typescript from 'rollup-plugin-typescript';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const typescript = require('rollup-plugin-typescript');
 
 export default {
   external: [
