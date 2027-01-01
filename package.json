@@ -76,7 +76,7 @@
   },
   "dependencies": {
     "json-in-place": "1.0.1",
-    "yargs-parser": "18.1.2"
+    "yargs-parser": "22.0.1"
   },
   "overrides": {
     "@types/babel__traverse": "7.0.9"
