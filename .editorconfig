@@ -1,0 +1,59 @@
+# EditorConfig configuration for consistent coding styles
+# https://editorconfig.org/
+
+root = true
+
+# All files
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# LICENSE file (standard legal text, don't enforce formatting)
+[LICENSE]
+indent_style = unset
+indent_size = unset
+
+# Go files
+[*.go]
+indent_style = tab
+indent_size = 4
+
+# Makefile
+[{Makefile,*.mk}]
+indent_style = tab
+indent_size = 4
+
+# Shell scripts
+[*.{sh,bash}]
+indent_style = space
+indent_size = 2
+
+# YAML files
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# JSON files
+[*.json]
+indent_style = space
+indent_size = 2
+
+# Markdown files
+[*.md]
+trim_trailing_whitespace = false
+indent_style = space
+indent_size = 2
+
+# Docker files
+[{Dockerfile,*.dockerfile,Containerfile,*.containerfile}]
+indent_style = space
+indent_size = 2
+
+# Configuration files
+[*.{toml,ini,cfg,conf}]
+indent_style = space
+indent_size = 2
