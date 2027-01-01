@@ -65,13 +65,14 @@
     "@types/jest": "30.0.0",
     "@types/node": "24.19.5",
     "@types/yargs": "12.0.1",
+    "@typescript/native": "npm:typescript@7.1.2",
     "jest": "30.5.2",
     "rollup": "2.80.0",
     "rollup-plugin-typescript": "1.0.1",
     "ts-jest": "29.4.16",
     "tslib": "2.9.1",
     "tslint": "6.1.1",
-    "typescript": "7.1.2"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "dependencies": {
     "json-in-place": "1.0.1",
