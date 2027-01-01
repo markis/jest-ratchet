@@ -2,12 +2,15 @@
 
 [![Maintainability](https://api.codeclimate.com/v1/badges/dcf0bf468746ec3dc221/maintainability)](https://codeclimate.com/github/markis/jest-ratchet/maintainability)
 [![check](https://github.com/markis/jest-ratchet/actions/workflows/check.yml/badge.svg)](https://github.com/markis/jest-ratchet/actions/workflows/check.yml)
+[![jest 27 | 28 | 29 | 30](https://img.shields.io/github/actions/workflow/status/markis/jest-ratchet/compat.yml?branch=master&label=jest%2027%20%7C%2028%20%7C%2029%20%7C%2030)](https://github.com/markis/jest-ratchet/actions/workflows/compat.yml)
 [![Known Vulnerabilities](https://snyk.io/test/github/markis/jest-ratchet/badge.svg?targetFile=package.json)](https://snyk.io/test/github/markis/jest-ratchet?targetFile=package.json)
 
 
 Ratchet up code coverage - keep test coverage going only one direction -- up
 
 Jest-Ratchet is a coverage watcher for Jest. Everytime a new level of coverage is reached Jest-Ratchet will automatically update the coverageThreshold.
+
+Tested with Jest 27, 28, 29 and 30 on Node 20, 22, 24 and 26.
 
 ### Installation
 
@@ -63,4 +66,5 @@ Here's how to pass configuration to Jest-Ratchet, per the [Jest documentation](h
 
 `mise install` sets up the Node and hk versions pinned in `.config/mise.toml`. Then run
 `npm ci` and `hk check --all`, which runs tslint, tsc and jest (with the 100% coverage
-threshold): the same checks CI runs. `hk install` adds a pre-commit hook for the linters.
+threshold), then builds `index.js` and runs it as a reporter in a real Jest project
+(`e2e/run.js`): the same checks CI runs. `JEST_VERSION=29 node e2e/run.js` tries another Jest. `hk install` adds a pre-commit hook for the linters.
