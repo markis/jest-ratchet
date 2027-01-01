@@ -56,8 +56,8 @@
     "verbose": true
   },
   "scripts": {
-    "build": "rollup -c rollup.config.ts",
-    "prepublishOnly": "tslint src/*.ts && jest && rollup -c rollup.config.ts",
+    "build": "rollup -c rollup.config.mjs",
+    "prepublishOnly": "tslint src/*.ts && jest && rollup -c rollup.config.mjs",
     "jest": "jest",
     "test": "tslint src/*.ts && tsc --noemit && jest --no-cache"
   },

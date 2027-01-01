@@ -26,7 +26,7 @@ steps {
   // Builds index.js and runs it as a reporter in a real Jest project (the
   // repo's Jest here; compat.yml covers each supported Jest major).
   ["e2e"] {
-    glob = List("src/**", "e2e/**", "example/**", "rollup.config.ts", "package.json", "package-lock.json")
+    glob = List("src/**", "e2e/**", "example/**", "rollup.config.mjs", "package.json", "package-lock.json")
     depends = List("jest")
     check = "npm run build && node e2e/run.js"
   }
