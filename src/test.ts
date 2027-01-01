@@ -307,7 +307,7 @@ describe('jest-ratchet', () => {
     };
     const jestRatchet = new JestRatchet(config);
 
-    expect(jestRatchet.getLastError).not.toThrowError();
+    expect(jestRatchet.getLastError).not.toThrow();
   });
 
   it('will throw error when json-summary is not enabled', () => {
@@ -318,7 +318,7 @@ describe('jest-ratchet', () => {
     };
     const jestRatchet = new JestRatchet(config);
 
-    expect(jestRatchet.getLastError).toThrowError(JsonSummaryError);
+    expect(jestRatchet.getLastError).toThrow(JsonSummaryError);
   });
 
   it('will throw error when collectCoverage is not enabled', () => {
@@ -328,7 +328,7 @@ describe('jest-ratchet', () => {
     };
     const jestRatchet = new JestRatchet(config);
 
-    expect(jestRatchet.getLastError).toThrowError(CollectCoverageError);
+    expect(jestRatchet.getLastError).toThrow(CollectCoverageError);
   });
 
   it('will do nothing when ratchet is disabled', () => {
@@ -348,11 +348,12 @@ describe('jest-ratchet', () => {
 
     const jestRatchet = new JestRatchet({ ...mockConfig }, { timeout: 5 });
     await expect(jestRatchet.runResult).rejects.toBeInstanceOf(TimeoutError);
-    expect(jestRatchet.getLastError).toThrowError(TimeoutError);
+    expect(jestRatchet.getLastError).toThrow(TimeoutError);
   });
 
   it('will cleanup timeout', () => {
     jest.useFakeTimers();
+    const clearTimeoutSpy = jest.spyOn(global, 'clearTimeout');
     fs.watch = () => ({
       close: jest.fn(),
       once: jest.fn().mockImplementation((_: string, cb: () => void) => { cb(); }),
@@ -361,7 +362,7 @@ describe('jest-ratchet', () => {
     const jestRatchet = new JestRatchet({ ...mockConfig }, { timeout: 100 });
     jestRatchet.onRunComplete();
 
-    expect(clearTimeout).toBeCalled();
+    expect(clearTimeoutSpy).toHaveBeenCalled();
   });
 });
 
@@ -369,7 +370,7 @@ describe('edges', () => {
   it('tryOrReject will reject', () => {
     const reject = jest.fn();
     tryOrReject(reject, () => { throw new Error(); });
-    expect(reject).toBeCalled();
+    expect(reject).toHaveBeenCalled();
   });
 
   it('findCoveragePath will return coverageDirectory', () => {

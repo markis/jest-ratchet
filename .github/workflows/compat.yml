@@ -1,7 +1,9 @@
 ---
 name: compat
 
-# jest on the Node versions users run; lint and type checks are in check.yml.
+# Unit tests on each supported Node, and the end-to-end test (e2e/run.js: the
+# built reporter inside a real Jest run) on each supported Jest major. Lint,
+# type checks and the current-Jest run are in check.yml.
 on:
   push:
     branches: [master]
@@ -11,16 +13,36 @@ permissions:
   contents: read
 
 jobs:
-  jest:
+  unit:
+    name: unit (node ${{ matrix.node }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node-version: [20, 22, 24]
+        node: [20, 22, 24, 26]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npx jest --no-cache
+
+  e2e:
+    name: e2e (jest ${{ matrix.jest }}, node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        jest: [27, 28, 29, 30]
+        node: [20, 22, 24, 26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm run build
+      - run: node e2e/run.js
+        env:
+          JEST_VERSION: ${{ matrix.jest }}

@@ -17,10 +17,18 @@ local linters = new Mapping {
 steps {
   ...linters
 
-  // Coverage settings (100% threshold, lcov for Coveralls) are in package.json.
+  // Unit tests; the 100% coverage threshold is in package.json.
   ["jest"] {
     glob = List("src/**", "__mocks__/**", "types/**", "package.json", "package-lock.json", "tsconfig.json")
     check = "jest --no-cache"
+  }
+
+  // Builds index.js and runs it as a reporter in a real Jest project (the
+  // repo's Jest here; compat.yml covers each supported Jest major).
+  ["e2e"] {
+    glob = List("src/**", "e2e/**", "example/**", "rollup.config.ts", "package.json", "package-lock.json")
+    depends = List("jest")
+    check = "npm run build && node e2e/run.js"
   }
 }
 

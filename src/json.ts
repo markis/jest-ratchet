@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'fs';
-import * as _inplace from 'json-in-place';
+import inplace from 'json-in-place';
 
 import { JestCoverage, JestCoverageCategory } from './interfaces';
 
@@ -9,7 +9,6 @@ const FIELDS: (keyof JestCoverageCategory)[] = [
   'lines',
   'statements',
 ];
-const inplace = _inplace as typeof _inplace.default;
 
 export const updateFile = (fileName: string, result: JestCoverage) => {
   const jestConfigRaw = readFileSync(fileName, 'utf-8');
